@@ -1,0 +1,8 @@
+Welcome to the avocado-i2n wiki!
+--------------------------------
+Here you can find collected tutorials with code that can be found in the sample test suite accompanying the plugin.
+
+:Info:      Avocado-I2N Tutorials
+:Date:      2019-12-17
+:Version:   0.6
+:Authors:   Intra2net AG ``<opensource@intra2net.com>``
