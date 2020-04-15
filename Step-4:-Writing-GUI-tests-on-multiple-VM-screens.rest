@@ -4,7 +4,7 @@ Objective
 -------------------------------------------------------------------------------
 This extra tutorial focuses on the minimum steps needed to develop a GUI test.
 
-It is implemented by the `tutorial_gui` variant and test file.
+It is implemented by the ``tutorial_gui`` variant and test file.
 
 Cartesian config
 -------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ documentation). One helper is still more relevant here however:
     def get_image_root():
         try:
             from avocado.core.settings import settings
-            testsuite_top_path = settings.get_value('i2n.common', 'suite_path', default=None)
+            testsuite_top_path = settings.get_value('i2n.common', 'suite_path', default="..")
             image_root = os.path.join(testsuite_top_path, "data", "visual")
         except ImportError:
             image_root = os.path.join("/tmp", "data", "visual")
