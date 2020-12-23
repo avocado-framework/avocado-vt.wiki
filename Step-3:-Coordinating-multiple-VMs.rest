@@ -199,12 +199,12 @@ passed as a first positional argument
             check_walk(server_vm.session, params)
 
 where to check through python code on the remote machine, we have to first
-decorate the function to be ran there with a "running_remotely" decorator, then
+decorate the function to be ran there with a "run_remotely" decorator, then
 write a function body that does not assume previous host-bound imports:
 
 ::
 
-        @door.running_remotely
+        @door.run_remotely
         def check_walk(params):
             walk_prefix = params["walk_prefix"]
             walk_goal = params["must_exist_in_walk"]
