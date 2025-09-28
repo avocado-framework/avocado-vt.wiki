@@ -238,7 +238,7 @@ This is done in the ``run_extracted_script()`` function:
 
             vm.session.cmd("test -f " + scriptabspath)
             if OPS_AVAILABLE:
-                if not session_ops.is_regular_file(vm.session, scriptabspath):
+                if not ops.is_regular_file(vm.session, scriptabspath):
                     raise exceptions.TestError("Expected file %s to have been extracted, "
                                             "but it doesn't exist." % scriptabspath)
                 else:
@@ -249,7 +249,7 @@ This is done in the ``run_extracted_script()`` function:
 Here we show two separate ways to execute remote commands on the guest VM. First we make
 sure that the file we want to execute exists. We could use the basic session approach
 covered in the previous tutorial, however depending on availability we could also use the
-optional ``session_ops`` module from an upgraded aexpect dependency which provides us with
+optional ``ops_linux`` module from an upgraded aexpect dependency which provides us with
 just the right function for this same task and any task involving simple file and shell
 operations. Once this is asserted, we will run the file using the session object provided
 for each virtual machine, which will also check the exit code of the script and throw
@@ -275,7 +275,7 @@ which are present or absent in the directory that was specified via the
                 fullpath = os.path.join(files_prefix, f)
                 result = vm.session.cmd_status("! test -f " + fullpath)
                 if OPS_AVAILABLE:
-                    result2 = session_ops.is_regular_file(vm.session, fullpath)
+                    result2 = ops.is_regular_file(vm.session, fullpath)
                     assert result == result2
                 return result
 

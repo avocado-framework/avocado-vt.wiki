@@ -72,7 +72,7 @@ test using a *helpers* module section with a corresponding ``run()`` setup like:
 
         if not BOT_AVAILABLE:
             raise exceptions.TestSkipError("No virtual user backend found")
-        image_root = get_image_root()
+        image_root = get_image_root(params["suite_path"])
         set_logging(params.get("vu_logging_level", 20), test.logdir)
         set_shared_configuration(params.get("smooth_mouse_motion", "no") == "yes")
         server_screen = initiate_vm_screen(server_vm, 'vncdotool')
@@ -84,13 +84,8 @@ documentation). One helper is still more relevant here however:
 
 ::
 
-    def get_image_root():
-        try:
-            from avocado.core.settings import settings
-            testsuite_top_path = settings.get_value('i2n.common', 'suite_path', default="..")
-            image_root = os.path.join(testsuite_top_path, "data", "visual")
-        except ImportError:
-            image_root = os.path.join("/tmp", "data", "visual")
+    def get_image_root(suite_path):
+        image_root = os.path.join(suite_path, "data", "visual")
         if not os.path.exists(image_root):
             raise IOError("No image root path was found")
         return image_root
