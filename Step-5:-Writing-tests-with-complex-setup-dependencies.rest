@@ -197,8 +197,8 @@ sure to import the necessary classes and decorators
 
 ::
 
-    from avocado_i2n.cartgraph import TestNode
-    from avocado_i2n.intertest_setup import with_cartesian_graph
+    from virttest.cartgraph import TestNode
+    from virttest.intertest_setup import with_cartesian_graph
     ...
     @with_cartesian_graph
     def permubuntu(config, tag=""):

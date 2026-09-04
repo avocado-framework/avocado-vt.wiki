@@ -1,8 +1,15 @@
-Welcome to the avocado-i2n wiki!
---------------------------------
-Here you can find collected tutorials with code that can be found in the sample test suite accompanying the plugin.
+Welcome to the Avocado VT testing wiki!
+------------------------------------------------
+Here you can find various test development tutorials whose code is included
+in the ``tp_multivm`` sample suite shipped with Avocado VT.
 
-:Info:      Avocado-I2N Tutorials
-:Date:      2019-05-07
-:Version:   0.7
+For the current overview of multi-VM, stateful, and graph-based testing, see
+the `Avocado VT multi-VM testing documentation`_.
+
+:Info:      Avocado VT Multi-VM Tutorials
+:Date:      2026-09-04
+:Version:   0.8
 :Authors:   Intra2net AG ``<opensource@intra2net.com>``
+
+.. _Avocado VT multi-VM testing documentation:
+   https://avocado-vt.readthedocs.io/en/latest/MultiVMTesting.html

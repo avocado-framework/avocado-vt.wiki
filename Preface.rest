@@ -1,12 +1,13 @@
 Tutorials - Preface
 ===============================================================================
-These tutorials are intended as a guide for complete Avocado n00bs.
-We assums that the reader is familiar with the fundamentals of operating
+These tutorials are intended as a guide for complete Avocado newcomers.
+We assume that the reader is familiar with the fundamentals of operating
 virtual machines and has a basic command of the Python programming
-language. Note that the content is specific to the highly unique Avocado-I2N
-setup; just as the original Avocado documentation doesn't map to the
-local setup to a large extent, the instructions given below are not sufficient
-to operate a vanilla Avocado installation.
+language. The content is specific to Avocado VT's optional multi-VM, stateful,
+and graph-based testing setup; the instructions given below are not intended
+for a vanilla Avocado installation. See the `Avocado VT multi-VM testing
+documentation`_ for the current overview, command-line options, and suite
+configuration.
 
 Format
 -------------------------------------------------------------------------------
@@ -32,11 +33,13 @@ If it doesn't then congrats, you've just discovered a bug!
 Definitions
 -------------------------------------------------------------------------------
 Throughout the tutorials, when referring to directories within
-``tp-repo/tp_i2n`` we will use the directory name instead of the
+``avocado-vt/tp_multivm`` we will use the directory name instead of the
 relative path. For example, when we say "``configs`` directory" we are referring
-to ``tp-repo/tp_folder/configs``. This avoids repetition and extra work
+to ``avocado-vt/tp_multivm/configs``. This avoids repetition and extra work
 if those names change.
 
 .. _reStructuredText:    http://docutils.sourceforge.net/docs/user/rst/quickstart.html
 .. _Docutils:            http://docutils.sourceforge.net/
 .. _Pandoc:              http://johnmacfarlane.net/pandoc/
+.. _Avocado VT multi-VM testing documentation:
+   https://avocado-vt.readthedocs.io/en/latest/MultiVMTesting.html

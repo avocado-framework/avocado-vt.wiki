@@ -59,7 +59,7 @@ Avocado ``core`` library.
 
 Registering a new test
 -------------------------------------------------------------------------------
-The fresh addition must now be registered with the Avocado plugin through
+The fresh addition must now be registered with the Avocado VT plugin through
 the configuration files in the ``configs`` directory.
 Before you add anything it is recommended to familiarize yourself with the
 notion of `Cartesian configuration`_, Avocado VT's and relevant plugins'
@@ -88,13 +88,14 @@ Initiating a test run
 -------------------------------------------------------------------------------
 
 Before executing any tests the VMs need to be installed and running.
-In the avocado directory, issue
+With Avocado VT configured to use the ``tp_multivm`` sample suite, issue
 
 ::
 
-    $ avocado run --auto --loaders cartesian_graph -- "only=tutorial1"
-    # or equivalently using our more general tools
-    $ avocado manu only=tutorial1
+    $ avocado run --vt-multi-vm --vt-states --suite-runner traverser \
+        "only=tutorial1"
+    # or equivalently using the environment interface
+    $ avocado env only=tutorial1
 
 Now grab yourself a cup of coffee and wait for the virtual machine to
 be prepared for you.
@@ -108,14 +109,14 @@ Subsequent test runs may omit every setup that was already performed:
 
 ::
 
-    $ avocado manu only=tutorial1
+    $ avocado env only=tutorial1
 
 
 Monitoring tests and VMs
 -------------------------------------------------------------------------------
 
-After the integrated Cartesian runner or alternatively the ``manu`` command (above)
-is invoked the test run activity can be monitored from the console output.
+After the graph traverser or alternatively the ``avocado env`` command (above)
+is invoked, the test run activity can be monitored from the console output.
 The log will contain a summary of each step in the ``JOB LOG`` section. In
 the end of the test run, a results line is printed with the amount of
 tests that passed, the amount that failed or errored and so on.
@@ -148,14 +149,14 @@ inspection in case of failure (of the last test but you can run just one such
 test to debug it specifically). In some cases though the tests will run against
 a set of parameters that require shutdown and eventually kill of the vm. In
 cases like this you can investigate the setup before they power off again or
-better yet boot them with a manual step (using the a ``manu`` tool). In order
+better yet boot them with an environment step. In order
 to boot a machine separately and have it stay up without triggering a
 test you can pass the directive ``boot`` to the ``setup`` parameter for the
-``manu`` command:
+``avocado env`` command:
 
 ::
 
-    $ avocado manu setup=boot vms=vm1
+    $ avocado env setup=boot vms=vm1
 
 
 This will bring up all the machines specified in the ``vms`` list.
